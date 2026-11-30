@@ -25,10 +25,6 @@ All names and records in the sample workbook are fictional. `.invalid` email add
 
 ## GitHub Pages
 
-The site source is in `docs/`. Its guided mock screens use fictional data and illustrate customer application and verification, admin review and scheduling, and technician tasks including offline sync. Use the gear-shaped **Settings** button to choose Light, Dark, or true-black AMOLED; the initial appearance follows the device preference, a manual choice is remembered, and it applies to every tour-step preview. AMOLED uses true-black surfaces throughout the guide and all previews. The included GitHub Actions workflow deploys it from the `main` branch. In repository **Settings → Pages**, choose **GitHub Actions** as the build and deployment source.
-
-After the first successful deployment, the site will be available at:
-
 <https://burnomus14.github.io/ISP-INSTALLATION-MANAGEMENT-DEMO/>
 
 Contact details are omitted from this public demo.
