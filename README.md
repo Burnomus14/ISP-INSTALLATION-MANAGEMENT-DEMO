@@ -17,7 +17,7 @@ A workflow guide and sample implementation for managing ISP installation request
 ## Project files
 
 - `Code.js` and `Portal.html` — Apps Script source examples.
-- `docs/` — Responsive, OneUI-inspired light/dark workflow guide with an animated customer, admin, and technician walkthrough.
+- `docs/` — Responsive, OneUI-inspired workflow guide with animated customer, admin, and technician walkthroughs and Light, Dark, and AMOLED themes.
 - `Installation Records/DEMO_INSTALLATION_APPLICATIONS.xlsx` — Fictional customer and technician records with a sample dashboard.
 - `.clasp.example.json` — Placeholder configuration template. Copy to `.clasp.json` and set your own Apps Script ID for local use; never commit the real ID.
 
@@ -25,7 +25,7 @@ All names and records in the sample workbook are fictional. `.invalid` email add
 
 ## GitHub Pages
 
-The site source is in `docs/`. Its guided mock screens use fictional data and illustrate customer application and verification, admin review and scheduling, and technician tasks including offline sync. The theme follows the device preference initially; visitors can switch themes and have their choice remembered. The included GitHub Actions workflow deploys it from the `main` branch. In repository **Settings → Pages**, choose **GitHub Actions** as the build and deployment source.
+The site source is in `docs/`. Its guided mock screens use fictional data and illustrate customer application and verification, admin review and scheduling, and technician tasks including offline sync. Use the gear-shaped **Settings** button to choose Light, Dark, or true-black AMOLED; the initial appearance follows the device preference, a manual choice is remembered, and it applies to every tour-step preview. AMOLED uses true-black surfaces throughout the guide and all previews. The included GitHub Actions workflow deploys it from the `main` branch. In repository **Settings → Pages**, choose **GitHub Actions** as the build and deployment source.
 
 After the first successful deployment, the site will be available at:
 

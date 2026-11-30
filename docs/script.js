@@ -32,16 +32,19 @@ if ("IntersectionObserver" in window) {
 }
 
 const themeToggle = document.getElementById("themeToggle");
-const themeIcon = document.getElementById("themeIcon");
-const themeLabel = document.getElementById("themeLabel");
+const themeMenu = document.getElementById("themeMenu");
+const themeSettings = document.querySelector(".theme-settings");
+const themeOptions = Array.from(document.querySelectorAll("[data-theme-option]"));
 const themeColor = document.querySelector('meta[name="theme-color"]');
 const themePreference = window.matchMedia("(prefers-color-scheme: dark)");
 const themeStorageKey = "fastwifi-demo-theme";
+const themeNames = { light: "Light", dark: "Dark", amoled: "AMOLED" };
+const themeValues = ["light", "dark", "amoled"];
 let savedTheme = null;
 
 try {
   const storedTheme = window.localStorage.getItem(themeStorageKey);
-  if (storedTheme === "light" || storedTheme === "dark") {
+  if (themeValues.includes(storedTheme)) {
     savedTheme = storedTheme;
   }
 } catch (error) {
@@ -49,30 +52,94 @@ try {
 }
 
 function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  if (!themeToggle) return;
+  document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
+  document.documentElement.dataset.themeMode = theme;
+  if (themeToggle) {
+    themeToggle.setAttribute(
+      "aria-label",
+      `Open appearance settings. Current theme: ${themeNames[theme]}`
+    );
+    themeOptions.forEach((option) => {
+      const selected = option.dataset.themeOption === theme;
+      option.setAttribute("aria-checked", String(selected));
+      option.tabIndex = selected ? 0 : -1;
+    });
+  }
+  if (themeColor) {
+    const colors = { light: "#f5f7fb", dark: "#101722", amoled: "#000000" };
+    themeColor.setAttribute("content", colors[theme]);
+  }
+}
 
-  const isDark = theme === "dark";
-  themeToggle.setAttribute("aria-pressed", String(isDark));
-  themeToggle.setAttribute(
-    "aria-label",
-    isDark ? "Switch to light theme" : "Switch to dark theme"
-  );
-  themeIcon.textContent = isDark ? "☼" : "☾";
-  themeLabel.textContent = isDark ? "Light" : "Dark";
-  if (themeColor) themeColor.setAttribute("content", isDark ? "#101722" : "#f5f7fb");
+function setThemeMenuOpen(isOpen, restoreFocus = false) {
+  if (!themeMenu || !themeToggle) return;
+  themeMenu.hidden = !isOpen;
+  themeToggle.setAttribute("aria-expanded", String(isOpen));
+  if (isOpen) {
+    const selectedOption = themeOptions.find(
+      (option) => option.getAttribute("aria-checked") === "true"
+    );
+    selectedOption?.focus();
+  } else if (restoreFocus) {
+    themeToggle.focus();
+  }
+}
+
+function selectTheme(theme) {
+  if (!themeValues.includes(theme)) return;
+  savedTheme = theme;
+  applyTheme(theme);
+  try {
+    window.localStorage.setItem(themeStorageKey, theme);
+  } catch (error) {
+    console.warn("Theme preference could not be saved.", error);
+  }
 }
 
 applyTheme(savedTheme || (themePreference.matches ? "dark" : "light"));
 
-if (themeToggle) {
+if (themeToggle && themeMenu) {
   themeToggle.addEventListener("click", () => {
-    savedTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    applyTheme(savedTheme);
-    try {
-      window.localStorage.setItem(themeStorageKey, savedTheme);
-    } catch (error) {
-      console.warn("Theme preference could not be saved.", error);
+    setThemeMenuOpen(themeMenu.hidden);
+  });
+
+  themeOptions.forEach((option, index) => {
+    option.addEventListener("click", () => selectTheme(option.dataset.themeOption));
+    option.addEventListener("keydown", (event) => {
+      let nextIndex = index;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+        nextIndex = (index + 1) % themeOptions.length;
+      } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+        nextIndex = (index - 1 + themeOptions.length) % themeOptions.length;
+      } else if (event.key === "Home") {
+        nextIndex = 0;
+      } else if (event.key === "End") {
+        nextIndex = themeOptions.length - 1;
+      } else {
+        return;
+      }
+
+      event.preventDefault();
+      const nextOption = themeOptions[nextIndex];
+      selectTheme(nextOption.dataset.themeOption);
+      nextOption.focus();
+    });
+  });
+
+  document.addEventListener("pointerdown", (event) => {
+    if (!themeSettings.contains(event.target)) setThemeMenuOpen(false);
+  });
+
+  document.addEventListener("focusin", (event) => {
+    if (!themeMenu.hidden && !themeSettings.contains(event.target)) {
+      setThemeMenuOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !themeMenu.hidden) {
+      event.preventDefault();
+      setThemeMenuOpen(false, true);
     }
   });
 }

@@ -31,10 +31,41 @@
         <a href="#guided-demo">Guided tour</a>
         <a href="#status-guide">Status guide</a>
         <a class="nav-cta" href="#guardrails">Operating rules <span aria-hidden="true">↗</span></a>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
-          <span class="theme-icon" id="themeIcon" aria-hidden="true">☾</span>
-          <span class="theme-label" id="themeLabel">Dark</span>
-        </button>
+        <div class="theme-settings">
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Open appearance settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="themeMenu">
+            <span class="theme-icon" aria-hidden="true">
+              <svg class="gear-icon" viewBox="0 0 24 24" focusable="false">
+                <path d="M19.4 13a7.4 7.4 0 0 0 0-2l1.5-1.2-1.7-3-1.9.7a7.5 7.5 0 0 0-1.7-1l-.4-2.1h-3.5l-.4 2.1a7.5 7.5 0 0 0-1.7 1l-1.9-.7-1.7 3L7.5 11a7.4 7.4 0 0 0 0 2L6 14.2l1.7 3 1.9-.7a7.5 7.5 0 0 0 1.7 1l.4 2.1h3.5l.4-2.1a7.5 7.5 0 0 0 1.7-1l1.9.7 1.7-3L19.4 13Z"></path>
+                <circle cx="12" cy="12" r="2.4"></circle>
+              </svg>
+            </span>
+            <span class="theme-label">Settings</span>
+          </button>
+          <div class="settings-popover" id="themeMenu" role="dialog" aria-modal="false" aria-labelledby="themeMenuTitle" hidden>
+            <div class="settings-popover-heading">
+              <strong id="themeMenuTitle">Appearance</strong>
+              <span>Choose a display theme</span>
+            </div>
+            <div class="theme-options" role="radiogroup" aria-labelledby="themeMenuTitle">
+              <button class="theme-option" type="button" role="radio" data-theme-option="light" aria-checked="true" tabindex="0">
+                <span class="theme-swatch theme-swatch-light" aria-hidden="true"></span>
+                <span class="theme-option-label">Light</span>
+                <span class="theme-option-check" aria-hidden="true">✓</span>
+              </button>
+              <button class="theme-option" type="button" role="radio" data-theme-option="dark" aria-checked="false" tabindex="-1">
+                <span class="theme-swatch theme-swatch-dark" aria-hidden="true"></span>
+                <span class="theme-option-label">Dark</span>
+                <span class="theme-option-check" aria-hidden="true">✓</span>
+              </button>
+              <button class="theme-option" type="button" role="radio" data-theme-option="amoled" aria-checked="false" tabindex="-1">
+                <span class="theme-swatch theme-swatch-amoled" aria-hidden="true"></span>
+                <span class="theme-option-label">AMOLED</span>
+                <span class="theme-option-check" aria-hidden="true">✓</span>
+              </button>
+            </div>
+            <p class="settings-popover-note">Starts with your device theme; your choice is saved.</p>
+          </div>
+        </div>
       </nav>
     </header>
 

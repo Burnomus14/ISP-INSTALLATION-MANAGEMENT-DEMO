@@ -1354,9 +1354,129 @@ h2 {
 }
 
 .theme-icon {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
   color: var(--blue);
-  font-size: 17px;
   line-height: 1;
+}
+
+.gear-icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.theme-settings {
+  position: relative;
+}
+
+.settings-popover {
+  position: absolute;
+  z-index: 12;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(280px, calc(100vw - 24px));
+  padding: 14px;
+  border: 1px solid #e1e7f0;
+  border-radius: 18px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 16px 42px rgba(28, 43, 68, 0.18);
+}
+
+.settings-popover[hidden] {
+  display: none;
+}
+
+.settings-popover-heading {
+  display: grid;
+  gap: 2px;
+  padding: 2px 3px 11px;
+}
+
+.settings-popover-heading strong {
+  font-size: 13px;
+}
+
+.settings-popover-heading > span,
+.settings-popover-note {
+  color: #64728b;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.theme-options {
+  display: grid;
+  gap: 5px;
+}
+
+.theme-option {
+  display: grid;
+  min-height: 42px;
+  grid-template-columns: 28px 1fr 16px;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 9px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #40506b;
+  background: transparent;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+
+.theme-option:hover {
+  background: #f3f6fb;
+}
+
+.theme-option[aria-checked="true"] {
+  border-color: #c9dcfb;
+  color: #1c58a9;
+  background: #edf4ff;
+}
+
+.theme-swatch {
+  width: 27px;
+  height: 20px;
+  border: 1px solid #d5deeb;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.25);
+}
+
+.theme-swatch-light {
+  background: linear-gradient(135deg, #fff 52%, #dbe8fa 52%);
+}
+
+.theme-swatch-dark {
+  border-color: #354156;
+  background: linear-gradient(135deg, #1a2433 52%, #354156 52%);
+}
+
+.theme-swatch-amoled {
+  border-color: #333;
+  background: linear-gradient(135deg, #000 52%, #252525 52%);
+}
+
+.theme-option-check {
+  color: var(--blue-dark);
+  opacity: 0;
+}
+
+.theme-option[aria-checked="true"] .theme-option-check {
+  opacity: 1;
+}
+
+.settings-popover-note {
+  margin: 10px 3px 0;
 }
 
 .guided-demo-section {
@@ -2532,6 +2652,49 @@ html[data-theme="dark"] .theme-toggle:hover {
   background: #202f45;
 }
 
+html[data-theme="dark"] .settings-popover {
+  border-color: #354156;
+  color: #edf3fc;
+  background: #1a2433;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.48);
+}
+
+html[data-theme="dark"] .settings-popover-heading > span,
+html[data-theme="dark"] .settings-popover-note {
+  color: #a7b5ca;
+}
+
+html[data-theme="dark"] .theme-option {
+  color: #c1cde0;
+}
+
+html[data-theme="dark"] .theme-option:hover {
+  background: #202c3e;
+}
+
+html[data-theme="dark"] .theme-option[aria-checked="true"] {
+  border-color: #425f88;
+  color: #d7e6ff;
+  background: #22334b;
+}
+
+html[data-theme="dark"] .theme-swatch {
+  border-color: #45536a;
+}
+
+html[data-theme="dark"] .theme-swatch-light {
+  background: linear-gradient(135deg, #f8faff 52%, #dbe8fa 52%);
+}
+
+html[data-theme="dark"] .theme-swatch-dark {
+  background: linear-gradient(135deg, #1a2433 52%, #354156 52%);
+}
+
+html[data-theme="dark"] .theme-swatch-amoled {
+  border-color: #555;
+  background: linear-gradient(135deg, #000 52%, #252525 52%);
+}
+
 html[data-theme="dark"] .hero-visual::before {
   background: linear-gradient(135deg, #1d3351 2%, #1b2c43 48%, #19383b 100%);
 }
@@ -2910,6 +3073,139 @@ html[data-theme="dark"] .mock-sync-banner {
   background: #3a3328;
 }
 
+html[data-theme-mode="amoled"] {
+  --paper: #000;
+  --canvas: #000;
+  --line: #222;
+  --blue-soft: #111827;
+  --shadow: 0 18px 48px rgba(0, 0, 0, 0.72);
+}
+
+html[data-theme-mode="amoled"] body,
+html[data-theme-mode="amoled"] .site-header,
+html[data-theme-mode="amoled"] .top-nav .nav-cta,
+html[data-theme-mode="amoled"] .theme-toggle,
+html[data-theme-mode="amoled"] .settings-popover,
+html[data-theme-mode="amoled"] .theme-option,
+html[data-theme-mode="amoled"] .stage-nav a,
+html[data-theme-mode="amoled"] .tour-step-dot,
+html[data-theme-mode="amoled"] .tour-button-secondary,
+html[data-theme-mode="amoled"] .request-card,
+html[data-theme-mode="amoled"] .float-chip,
+html[data-theme-mode="amoled"] .stage-card,
+html[data-theme-mode="amoled"] .aside-card,
+html[data-theme-mode="amoled"] .status-card,
+html[data-theme-mode="amoled"] .guardrail-list article,
+html[data-theme-mode="amoled"] .status-section,
+html[data-theme-mode="amoled"] .site-footer,
+html[data-theme-mode="amoled"] .tour-shell,
+html[data-theme-mode="amoled"] .tour-controls,
+html[data-theme-mode="amoled"] .role-tabs,
+html[data-theme-mode="amoled"] .role-tab,
+html[data-theme-mode="amoled"] .tour-step-count,
+html[data-theme-mode="amoled"] .tour-callout,
+html[data-theme-mode="amoled"] .tour-progress,
+html[data-theme-mode="amoled"] .screen-stage,
+html[data-theme-mode="amoled"] .screen-frame,
+html[data-theme-mode="amoled"] .mock-topbar,
+html[data-theme-mode="amoled"] .mock-form-card,
+html[data-theme-mode="amoled"] .mock-email,
+html[data-theme-mode="amoled"] .mock-appbar,
+html[data-theme-mode="amoled"] .mock-admin-nav,
+html[data-theme-mode="amoled"] .mock-detail-card,
+html[data-theme-mode="amoled"] .mock-decision-card,
+html[data-theme-mode="amoled"] .mock-schedule-card,
+html[data-theme-mode="amoled"] .mock-task-card,
+html[data-theme-mode="amoled"] .mock-chart-card,
+html[data-theme-mode="amoled"] .mock-upcoming-card,
+html[data-theme-mode="amoled"] .mock-email-meta,
+html[data-theme-mode="amoled"] .mock-kpi,
+html[data-theme-mode="amoled"] .mock-input,
+html[data-theme-mode="amoled"] .mock-search,
+html[data-theme-mode="amoled"] .mock-toolbar-pill,
+html[data-theme-mode="amoled"] .mock-choice,
+html[data-theme-mode="amoled"] .mock-tech-tabs,
+html[data-theme-mode="amoled"] .mock-sheet-table th,
+html[data-theme-mode="amoled"] .mock-sheet-table td,
+html[data-theme-mode="amoled"] .mock-success-card {
+  border-color: #242424;
+  background: #000;
+  background-image: none;
+}
+
+html[data-theme-mode="amoled"] .site-header {
+  background: rgba(0, 0, 0, 0.96);
+}
+
+html[data-theme-mode="amoled"] .hero-visual::before {
+  background: none;
+}
+
+html[data-theme-mode="amoled"] .stage-number,
+html[data-theme-mode="amoled"] .status-pills span,
+html[data-theme-mode="amoled"] .guardrail-list article > span,
+html[data-theme-mode="amoled"] .mock-toolbar-pill {
+  background: #000;
+}
+
+html[data-theme-mode="amoled"] .handoff-card,
+html[data-theme-mode="amoled"] .guardrail-mini,
+html[data-theme-mode="amoled"] .mock-success-card,
+html[data-theme-mode="amoled"] .mock-chart-bars {
+  background: #000;
+  background-image: none;
+}
+
+html[data-theme-mode="amoled"] .mock-sheet-table th {
+  background: #000;
+}
+
+html[data-theme-mode="amoled"] .mock-chart-bars {
+  border-color: #242424;
+  background: repeating-linear-gradient(to bottom, #000 0 13px, #242424 14px);
+}
+
+html[data-theme-mode="amoled"] .settings-popover {
+  border-color: #242424;
+  background: #000;
+}
+
+html[data-theme-mode="amoled"] .theme-option:hover,
+html[data-theme-mode="amoled"] .theme-option[aria-checked="true"] {
+  border-color: #3b5f91;
+  background: #000;
+}
+
+html[data-theme-mode="amoled"] .top-nav .nav-cta:hover,
+html[data-theme-mode="amoled"] .theme-toggle:hover,
+html[data-theme-mode="amoled"] .stage-nav a:hover,
+html[data-theme-mode="amoled"] .stage-nav a[aria-current="location"],
+html[data-theme-mode="amoled"] .role-tab:hover,
+html[data-theme-mode="amoled"] .role-tab[aria-selected="true"],
+html[data-theme-mode="amoled"] .tour-step-dot:hover,
+html[data-theme-mode="amoled"] .tour-step-dot[aria-current="step"],
+html[data-theme-mode="amoled"] .mock-admin-nav .active,
+html[data-theme-mode="amoled"] .mock-tech-tabs .active,
+html[data-theme-mode="amoled"] .mock-choice.selected,
+html[data-theme-mode="amoled"] .mock-tracking-id {
+  background: #000;
+}
+
+html[data-theme-mode="amoled"] .top-nav .nav-cta:hover,
+html[data-theme-mode="amoled"] .stage-nav a:hover,
+html[data-theme-mode="amoled"] .stage-nav a[aria-current="location"],
+html[data-theme-mode="amoled"] .role-tab[aria-selected="true"],
+html[data-theme-mode="amoled"] .tour-step-dot:hover,
+html[data-theme-mode="amoled"] .tour-step-dot[aria-current="step"],
+html[data-theme-mode="amoled"] .mock-choice.selected,
+html[data-theme-mode="amoled"] .mock-tracking-id {
+  border-color: #3b5f91;
+}
+
+html[data-theme-mode="amoled"] .theme-swatch-amoled {
+  border-color: #555;
+}
+
 @media (max-width: 960px) {
   .tour-shell {
     grid-template-columns: minmax(275px, 0.9fr) minmax(0, 1.1fr);
@@ -3015,6 +3311,11 @@ html[data-theme="dark"] .mock-sync-banner {
   html[data-theme="dark"] .tour-controls {
     border-color: #303c4e;
     background: #1a2433;
+  }
+
+  html[data-theme-mode="amoled"] .tour-controls {
+    border-color: #242424;
+    background: #000;
   }
 }
 
