@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <meta
+      name="description"
+      content="See how FastWiFi takes an installation request from first inquiry to a completed, tracked installation."
+    >
+    <title>Installation workflow | FastWiFi</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to workflow</a>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="FastWiFi workflow home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" focusable="false">
+            <path d="M5 12.5a16.5 16.5 0 0 1 22 0M9.3 17a10 10 0 0 1 13.4 0M13.5 21.3a3.7 3.7 0 0 1 5 0"></path>
+            <circle cx="16" cy="25" r="1.5"></circle>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>FastWiFi</strong>
+          <span>Installation workflow</span>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="#guided-demo">Guided tour</a>
+        <a href="#status-guide">Status guide</a>
+        <a class="nav-cta" href="#guardrails">Operating rules <span aria-hidden="true">↗</span></a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <span class="theme-icon" id="themeIcon" aria-hidden="true">☾</span>
+          <span class="theme-label" id="themeLabel">Dark</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero page-width" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A clear path to getting connected</p>
+          <h1 id="hero-title">From first hello<br>to <span>WiFi at home.</span></h1>
+          <p class="hero-intro">
+            One customer request moves through a few careful handoffs—from application and
+            verification to a tested installation, with the team able to track every step.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#workflow">Explore the workflow <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#status-guide">See how statuses work</a>
+          </div>
+          <div class="hero-facts" aria-label="Workflow overview">
+            <div><strong>07</strong><span>connected steps</span></div>
+            <div><strong>01</strong><span>source of truth</span></div>
+            <div><strong>24h</strong><span>survey-ready window</span></div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Illustration of one application moving through the workflow">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="request-card">
+            <div class="request-topline">
+              <span class="request-icon" aria-hidden="true">FW</span>
+              <span class="request-caption">APPLICATION RECORD</span>
+              <span class="more-dots" aria-hidden="true">•••</span>
+            </div>
+            <p class="request-id">INS-2099-0001</p>
+            <p class="request-label">A request, followed through.</p>
+            <div class="request-progress" aria-label="Example progress: verified">
+              <span class="progress-node done"></span>
+              <span class="progress-line done"></span>
+              <span class="progress-node done"></span>
+              <span class="progress-line"></span>
+              <span class="progress-node"></span>
+            </div>
+            <div class="progress-labels"><span>Applied</span><span>Verified</span><span>Installed</span></div>
+            <div class="request-status"><span class="status-pulse"></span> Verified <span class="request-note">Example record</span></div>
+          </div>
+          <div class="float-chip float-chip-top"><span class="chip-check">✓</span> One tracked record</div>
+          <div class="float-chip float-chip-bottom"><span class="chip-wave">⌁</span> Ready for the next step</div>
+          <div class="visual-caption">Simple for the customer. Clear for the team.</div>
+        </div>
+      </section>
+
+      <section class="guided-demo-section page-width" id="guided-demo" aria-labelledby="guided-demo-title">
+        <div class="guided-heading">
+          <div>
+            <p class="eyebrow">Take the guided tour</p>
+            <h2 id="guided-demo-title">See the handoff from every side.</h2>
+          </div>
+          <p>Explore fictional, screen-by-screen examples based on how the customer form, admin dashboard, and technician portal work.</p>
+        </div>
+
+        <div class="tour-shell">
+          <div class="tour-controls">
+            <div class="role-tabs" role="tablist" aria-label="Choose a workflow perspective">
+              <button class="role-tab" id="role-customer" type="button" role="tab" aria-selected="true" aria-controls="tour-panel" tabindex="0" data-role="customer">
+                <span class="role-tab-icon" aria-hidden="true">01</span>
+                <span><strong>Customer</strong><small>Apply &amp; verify</small></span>
+              </button>
+              <button class="role-tab" id="role-admin" type="button" role="tab" aria-selected="false" aria-controls="tour-panel" tabindex="-1" data-role="admin">
+                <span class="role-tab-icon" aria-hidden="true">02</span>
+                <span><strong>Admin</strong><small>Review &amp; schedule</small></span>
+              </button>
+              <button class="role-tab" id="role-technician" type="button" role="tab" aria-selected="false" aria-controls="tour-panel" tabindex="-1" data-role="technician">
+                <span class="role-tab-icon" aria-hidden="true">03</span>
+                <span><strong>Technician</strong><small>Dispatch &amp; complete</small></span>
+              </button>
+            </div>
+
+            <div class="tour-panel" id="tour-panel" role="tabpanel" aria-labelledby="role-customer">
+              <div class="tour-step-meta">
+                <span class="tour-kicker" id="tour-kicker">CUSTOMER JOURNEY</span>
+                <span class="tour-step-count" id="tourStepCount">01 / 03</span>
+              </div>
+              <h3 id="tourStepTitle">Start with a service request</h3>
+              <p class="tour-description" id="tourDescription">The customer enters the service location, preferred package, and survey readiness in the application form.</p>
+              <p class="tour-callout" id="tourCallout"><span aria-hidden="true">i</span><span>Choosing “No” records an inquiry; it does not start the verification flow.</span></p>
+
+              <div class="tour-step-picker" id="tourStepPicker" aria-label="Choose a step in this journey"></div>
+              <div class="tour-progress" aria-hidden="true"><span id="tourProgressFill"></span></div>
+              <div class="tour-actions">
+                <button class="tour-button tour-button-secondary" id="tourPrevious" type="button" disabled><span aria-hidden="true">←</span> Previous</button>
+                <button class="tour-button tour-play" id="tourPlay" type="button" aria-pressed="false"><span id="tourPlayIcon" aria-hidden="true">▶</span><span id="tourPlayLabel">Play walkthrough</span></button>
+                <button class="tour-button tour-button-primary" id="tourNext" type="button">Next <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen-stage" aria-label="Fictional product screen preview">
+            <div class="screen-stage-top">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="screen-stage-title" id="screenStageTitle">APPLICATION FORM · DEMO</span>
+              <span class="demo-indicator"><span></span> DEMO</span>
+            </div>
+            <div class="screen-frame" id="mockScreen" aria-live="polite" aria-atomic="true"></div>
+            <div class="screen-caption">
+              <span class="caption-icon" aria-hidden="true">✦</span>
+              <span id="screenCaption">A fictional form preview. No information is submitted.</span>
+            </div>
+          </div>
+        </div>
+        <p class="tour-disclaimer">These animated screens are illustrative recreations based on the project source—not live Google Forms, Sheets, or customer data.</p>
+      </section>
+
+      <section class="workflow-section page-width" id="workflow" aria-labelledby="workflow-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">The journey</p>
+            <h2 id="workflow-title">Seven steps. One smooth handoff.</h2>
+          </div>
+          <p>Each stage builds on the one before it. Select a step to jump straight to its details.</p>
+        </div>
+
+        <nav class="stage-nav" aria-label="Jump to a workflow stage">
+          <a href="#step-apply"><span>01</span> Apply</a>
+          <a href="#step-capture"><span>02</span> Capture</a>
+          <a href="#step-verify"><span>03</span> Verify</a>
+          <a href="#step-notify"><span>04</span> Notify</a>
+          <a href="#step-decide"><span>05</span> Decide</a>
+          <a href="#step-install"><span>06</span> Install</a>
+          <a href="#step-track"><span>07</span> Track</a>
+        </nav>
+
+        <div class="workflow-layout">
+          <div class="workflow-list">
+            <article class="stage-card" id="step-apply">
+              <div class="stage-number"><span>01</span></div>
+              <div class="stage-content">
+                <div class="stage-meta"><span class="stage-tag">CUSTOMER</span><span class="stage-arrow" aria-hidden="true">↘</span></div>
+                <h3>Apply</h3>
+                <p>The customer shares their contact details, location, package, preferred date and survey readiness through the online application form.</p>
+                <div class="stage-foot"><span class="stage-bullet"></span> The form is also reachable from a QR code on a FastWiFi poster.</div>
+              </div>
+            </article>
+
+            <article class="stage-card" id="step-capture">
+              <div class="stage-number"><span>02</span></div>
+              <div class="stage-content">
+                <div class="stage-meta"><span class="stage-tag">SYSTEM</span><span class="stage-arrow" aria-hidden="true">↘</span></div>
+                <h3>Capture</h3>
+                <p>The form response is saved to the operational record and assigned a unique Application ID, such as <code>INS-2099-0001</code>.</p>
+                <div class="stage-foot"><span class="stage-bullet"></span> Keep updating this same application row as the request moves forward.</div>
+              </div>
+            </article>
+
+            <article class="stage-card" id="step-verify">
+              <div class="stage-number"><span>03</span></div>
+              <div class="stage-content">
+                <div class="stage-meta"><span class="stage-tag">CUSTOMER + SYSTEM</span><span class="stage-arrow" aria-hidden="true">↘</span></div>
+                <h3>Verify</h3>
+                <p>Applicants ready for a site survey within 24 hours receive an email verification link. Inquiry-only requests are logged separately and do not start a survey.</p>
+                <div class="stage-foot"><span class="stage-bullet"></span> A submitted form is a request—not confirmation that service is available.</div>
+              </div>
+            </article>
+
+            <article class="stage-card" id="step-notify">
+              <div class="stage-number"><span>04</span></div>
+              <div class="stage-content">
+                <div class="stage-meta"><span class="stage-tag">SYSTEM + ADMIN</span><span class="stage-arrow" aria-hidden="true">↘</span></div>
+                <h3>Notify</h3>
+                <p>When the customer confirms through the link, they receive a success email and the administrator receives the verified application details.</p>
+                <div class="stage-foot"><span class="stage-bullet"></span> The Application ID keeps customer and team conversations connected.</div>
+              </div>
+            </article>
+
+            <article class="stage-card" id="step-decide">
+              <div class="stage-number"><span>05</span></div>
+              <div class="stage-content">
+                <div class="stage-meta"><span class="stage-tag">ADMIN</span><span class="stage-arrow" aria-hidden="true">↘</span></div>
+                <h3>Decide</h3>
+                <p>The administrator calls to confirm the mobile number, checks that the customer is verified, then approves or rejects the application. The customer is emailed the decision.</p>
+                <div class="stage-foot stage-foot-note"><span class="stage-bullet"></span> The verification-before-approval check is a pre-launch item; staff must enforce it until it is added.</div>
+              </div>
+            </article>
+
+            <article class="stage-card" id="step-install">
+              <div class="stage-number"><span>06</span></div>
+              <div class="stage-content">
+                <div class="stage-meta"><span class="stage-tag">ADMIN + TECHNICIAN</span><span class="stage-arrow" aria-hidden="true">↘</span></div>
+                <h3>Schedule and install</h3>
+                <p>After approval, agree a date and time with the customer, assign an active technician, prepare the dispatch details, then test and close the job.</p>
+                <div class="stage-foot"><span class="stage-bullet"></span> A job is not ready to schedule without approval, an agreed time and an assigned technician.</div>
+              </div>
+            </article>
+
+            <article class="stage-card stage-card-last" id="step-track">
+              <div class="stage-number"><span>07</span></div>
+              <div class="stage-content">
+                <div class="stage-meta"><span class="stage-tag">OPERATIONS</span><span class="stage-arrow" aria-hidden="true">↘</span></div>
+                <h3>Track</h3>
+                <p>The live dashboard gives the team an operations view of new requests, approvals, scheduled, completed and postponed work, upcoming installations and package demand.</p>
+                <div class="stage-foot"><span class="stage-bullet"></span> Record the outcome and a reason and follow-up owner when a visit changes or cannot be completed.</div>
+              </div>
+            </article>
+          </div>
+
+          <aside class="workflow-aside" aria-label="Workflow summary">
+            <div class="aside-card handoff-card">
+              <span class="aside-icon" aria-hidden="true">↗</span>
+              <p class="aside-kicker">A BETTER HANDOFF</p>
+              <h3>Know what happens next.</h3>
+              <p>Customers get clear updates. Staff work from one shared record. Technicians receive the details they need before dispatch.</p>
+              <div class="aside-divider"></div>
+              <p class="aside-small">Built with Google Forms, Sheets and Apps Script.</p>
+            </div>
+            <div class="aside-card guardrail-mini">
+              <p class="aside-kicker">THE GOLDEN RULE</p>
+              <h3>Verify first.<br>Schedule second.</h3>
+              <p>Keep approval, a confirmed time and a technician assignment together before scheduling.</p>
+              <a href="#guardrails">See all operating rules <span aria-hidden="true">→</span></a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="status-section" id="status-guide" aria-labelledby="status-title">
+        <div class="page-width">
+          <div class="section-heading status-heading">
+            <div>
+              <p class="eyebrow">Status guide</p>
+              <h2 id="status-title">Four fields. A shared picture.</h2>
+            </div>
+            <p>Status fields describe different parts of the journey. Keep each one current on the same application record.</p>
+          </div>
+          <div class="status-grid">
+            <article class="status-card">
+              <div class="status-card-top"><span class="status-symbol status-blue">A</span><span class="status-count">01 / 04</span></div>
+              <h3>Application</h3>
+              <p>Where the customer request stands.</p>
+              <div class="status-pills"><span>Pending Verification</span><span>Verified</span><span>Rejected</span><span>Inquiry Only</span></div>
+            </article>
+            <article class="status-card">
+              <div class="status-card-top"><span class="status-symbol status-purple">✓</span><span class="status-count">02 / 04</span></div>
+              <h3>Approval</h3>
+              <p>The administrator's decision.</p>
+              <div class="status-pills"><span>Pending</span><span>Approved</span><span>Rejected</span></div>
+            </article>
+            <article class="status-card">
+              <div class="status-card-top"><span class="status-symbol status-green">⌂</span><span class="status-count">03 / 04</span></div>
+              <h3>Installation</h3>
+              <p>Progress and result of the job.</p>
+              <div class="status-pills"><span>Not Scheduled</span><span>Scheduled</span><span>Completed</span><span>Postponed</span><span>Failed</span></div>
+            </article>
+            <article class="status-card">
+              <div class="status-card-top"><span class="status-symbol status-orange">➜</span><span class="status-count">04 / 04</span></div>
+              <h3>Dispatch</h3>
+              <p>Whether job details are with the technician.</p>
+              <div class="status-pills"><span>Not Ready</span><span>Ready to Send</span><span>Sent</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="guardrails-section page-width" id="guardrails" aria-labelledby="guardrails-title">
+        <div class="guardrails-intro">
+          <p class="eyebrow">Keep every handoff clear</p>
+          <h2 id="guardrails-title">Small checks make a reliable install.</h2>
+          <p>Use these operating rules at every stage—not just when something goes wrong.</p>
+        </div>
+        <div class="guardrail-list">
+          <article><span>01</span><div><h3>Don't skip verification</h3><p>A form submission does not prove service availability or confirm the applicant.</p></div></article>
+          <article><span>02</span><div><h3>Only schedule a ready job</h3><p>Confirm approval, an agreed date and time, and an assigned technician first.</p></div></article>
+          <article><span>03</span><div><h3>Keep one source of truth</h3><p>Use the same application row and quote its Application ID in emails and dispatch notes.</p></div></article>
+          <article><span>04</span><div><h3>Leave a clear outcome</h3><p>For a rejection, delay, failed visit or reschedule, record the reason and follow-up owner.</p></div></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-width footer-content">
+        <a class="brand footer-brand" href="#top" aria-label="FastWiFi workflow home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" focusable="false">
+              <path d="M5 12.5a16.5 16.5 0 0 1 22 0M9.3 17a10 10 0 0 1 13.4 0M13.5 21.3a3.7 3.7 0 0 1 5 0"></path>
+              <circle cx="16" cy="25" r="1.5"></circle>
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>FastWiFi</strong><span>Installation workflow</span></span>
+        </a>
+        <p>A shared guide to taking each request from inquiry to a tested installation.</p>
+        <a class="footer-top" href="#top">Back to top ↑</a>
+      </div>
+      <div class="page-width footer-note">Workflow overview only · Customer records remain in authorised FastWiFi systems. Visual language adapted from the <a href="https://github.com/thatjoshguy67/oneui-design">OneUI design library</a>; this is an independent web guide.</div>
+    </footer>
+  </body>
+</html>
